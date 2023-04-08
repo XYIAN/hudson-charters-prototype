@@ -1,13 +1,27 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
+import './themes/root/index.css';
+import { Routes, Route, BrowserRouter, Navigate } from 'react-router-dom';
 import reportWebVitals from './reportWebVitals';
+
+//Pages & Screens: 
+import HomeIndex from './Screens/Home/HomeIndex';
+import UserListContainer from './Screens/UserPortal/UserListContainer';
+import ErrorPage from './Screens/404/ErrorPage';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    <BrowserRouter>
+            {/* <HeaderIndex /> */}
+            <Routes>
+                {/* Main Pages / Screens */}
+                <Route path="/" element={<HomeIndex />} />
+                <Route path="/404" element={<ErrorPage />} />
+                <Route path="*" element={<Navigate to="/404" />} />
+            </Routes>
+            {/* <Footer /> */}
+        </BrowserRouter>
   </React.StrictMode>
 );
 
