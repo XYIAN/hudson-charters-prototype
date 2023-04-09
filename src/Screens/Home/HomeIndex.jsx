@@ -11,7 +11,7 @@ const HomeIndex = () => {
         setIsActive(true);
     }, []);
     return (
-        <MainWrapper>
+        <MainWrapper className='home'>
             {/* <video className="fullscreen-video" autoPlay muted loop>
                 <source src={topvid} type="video/mp4" />
             </video> */}
@@ -23,7 +23,7 @@ const HomeIndex = () => {
                 }
             >
                 <div className="home-index__content">
-                    <h1 className="home-index__title">Luxury Charters</h1>
+                    <h1 className="home-index__title">React Prototype</h1>
                     <h3 className="home-index__description">
                         Relax and revel in every moment of your experience,
                         assured that the particulars are taken care of by us.
