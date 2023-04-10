@@ -2,6 +2,7 @@ import React from 'react';
 import { BigTitle } from '../../themes/common/text-elements';
 import axios from 'axios';
 import './_userListContainer.scss';
+import UserDetails from './components/UserDetail/UserDetails';
 
 const UserListContainer = () => {
     const [users, setUsers] = React.useState([]);
@@ -10,10 +11,8 @@ const UserListContainer = () => {
     React.useEffect(() => {
         const fetchUsers = async () => {
             try {
-                const response = await axios.get(
-                    '../../../public/users/AllUsers.json'
-                );
-                alert('data', response.data);
+                const response = await axios.get('/users/AllUsers.json');
+                //alert('data', response.data);
                 setUsers(response.data);
             } catch (error) {
                 console.error(error);
@@ -23,7 +22,9 @@ const UserListContainer = () => {
     }, []);
 
     const handleRowClick = (user) => {
+        console.log('Selected user:', user);
         setSelectedUser(user);
+        //alert('User selected', selectedUser);
     };
 
     const renderTableHeader = () => {
@@ -45,7 +46,11 @@ const UserListContainer = () => {
             const { oid, firstName, lastName, email, lastLogon, enabled } =
                 user;
             return (
-                <tr key={oid} onClick={() => handleRowClick(user)}>
+                <tr
+                    className="table-row"
+                    key={oid}
+                    onClick={() => handleRowClick(user)}
+                >
                     <td>{`${firstName} ${lastName}`}</td>
                     <td>{email}</td>
                     <td>{lastLogon}</td>
@@ -65,12 +70,11 @@ const UserListContainer = () => {
                             <thead>{renderTableHeader()}</thead>
                             <tbody>{renderTableData()}</tbody>
                         </table>
-                        {/* {selectedUser && <UserDetail user={selectedUser} />} */}
                     </div>
                 </div>
                 <div className="userContainer-detailsRight">
                     {/* user details will go here */}
-                    test2
+                    {selectedUser && <UserDetails user={selectedUser} />}
                 </div>
             </div>
         </div>
