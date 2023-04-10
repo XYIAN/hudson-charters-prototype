@@ -6,7 +6,7 @@ import UserDetails from './components/UserDetail/UserDetails';
 
 const UserListContainer = () => {
     const [users, setUsers] = React.useState([]);
-    const [selectedUser, setSelectedUser] = React.useState(null);
+    const [selectedUser, setSelectedUser] = React.useState('');
 
     React.useEffect(() => {
         const fetchUsers = async () => {
@@ -21,9 +21,24 @@ const UserListContainer = () => {
         fetchUsers();
     }, []);
 
+    const [userData, setUserData] = React.useState([]);
+
+    const fetchUsersDetails = async (seelctedUser) => {
+        try {
+            const response = await axios.get(`/users/User${selectedUser.oid}.json`);
+            //alert('data', response.data);
+            setUserData(response.data);
+            //console.log("!!!!", response.data);
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
     const handleRowClick = (user) => {
         console.log('Selected user:', user);
         setSelectedUser(user);
+        console.log('Selected user:', selectedUser);
+        fetchUsersDetails(selectedUser.oid);
         //alert('User selected', selectedUser);
     };
 
