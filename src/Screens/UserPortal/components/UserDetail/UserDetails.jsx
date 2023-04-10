@@ -30,8 +30,8 @@ const UserDetails = ({ user }) => {
             <p>Enabled: {user.enabled.toString()}</p>
 
             <div className="addresses">
-                {/* {/* <h5>Addresses</h5> */}
-                {/* <p>Home: {userData.addresses.email}</p> */}
+                <h5>Addresses</h5>
+                <p>Home: {userData.testing}</p>
                 {/* <p>Work: {userData.addresses.home}</p> */}
             </div>
         </div>

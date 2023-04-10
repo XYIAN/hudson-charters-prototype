@@ -5,6 +5,7 @@
     "email": "roger_spall@fakeemail.com",
     "lastLogon": "2022-12-03T10:15:30+05:00",
     "enabled": true,
+    "testing": "this is a test addressfrom details file 12345",
     "addresses": {
         "home": {
             "street1": "Unit #234",
