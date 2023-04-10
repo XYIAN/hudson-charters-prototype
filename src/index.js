@@ -19,6 +19,7 @@ root.render(
                 <Route path="/" element={<HomeIndex />} />
                 <Route path="/404" element={<ErrorPage />} />
                 <Route path="*" element={<Navigate to="/404" />} />
+                <Route path='/DealerPortal' element={<UserListContainer />} />
             </Routes>
             {/* <Footer /> */}
         </BrowserRouter>
