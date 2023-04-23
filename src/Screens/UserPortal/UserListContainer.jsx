@@ -1,13 +1,21 @@
-import React from 'react';
+import React, { useCallback, useState } from 'react';
 import { BigTitle } from '../../themes/common/text-elements';
 import axios from 'axios';
 import './_userListContainer.scss';
 import UserDetails from './components/UserDetail/UserDetails';
-
+import UserList from './components/UserList/UserList';
+// import "./CreateUserDialogue" from germany; 
 const UserListContainer = () => {
     const [users, setUsers] = React.useState([]);
     const [selectedUser, setSelectedUser] = React.useState('');
+    const [isOpen, setIsOpen] = React.useState(false); 
 
+    const [users2, setUsers2] = React.useState([]);
+
+
+    // const clicker() = {
+    //     setIsOpen(!isOpen);
+    // }
     React.useEffect(() => {
         const fetchUsers = async () => {
             try {
@@ -28,49 +36,49 @@ const UserListContainer = () => {
         //alert('User selected', selectedUser);
     };
 
-    const renderTableHeader = () => {
-        return (
-            <tr>
-                <th>User name</th>
-                <th>Email</th>
-                <th>Last login</th>
-                <th>Enabled</th>
-            </tr>
-        );
-    };
+    // const renderTableHeader = () => {
+    //     return (
+    //         <tr>
+    //             <th>User name</th>
+    //             <th>Email</th>
+    //             <th>Last login</th>
+    //             <th>Enabled</th>
+    //         </tr>
+    //     );
+    // };
 
-    const renderTableData = () => {
-        if (!Array.isArray(users)) {
-            return null;
-        }
-        return users.map((user) => {
-            const { oid, firstName, lastName, email, lastLogon, enabled } =
-                user;
-            return (
-                <tr
-                    className="table-row"
-                    key={oid}
-                    onClick={() => handleRowClick(user)}
-                >
-                    <td>{`${firstName} ${lastName}`}</td>
-                    <td>{email}</td>
-                    <td>{lastLogon}</td>
-                    <td>{enabled ? 'Yes' : 'No'}</td>
-                </tr>
-            );
-        });
-    };
-
+    // const renderTableData = () => {
+    //     if (!Array.isArray(users)) {
+    //         return null;
+    //     }
+    //     return users.map((user) => {
+    //         const { oid, firstName, lastName, email, lastLogon, enabled } =
+    //             user;
+    //         return (
+    //             <tr
+    //                 className="table-row"
+    //                 key={oid}
+    //                 onClick={() => handleRowClick(user)}
+    //             >
+    //                 <td>{`${firstName} ${lastName}`}</td>
+    //                 <td>{email}</td>
+    //                 <td>{lastLogon}</td>
+    //                 <td>{enabled ? 'Yes' : 'No'}</td>
+    //             </tr>
+    //         );
+    //     });
+    // };
+    
     return (
         <div className="userContainer">
             <BigTitle>User Editor Prototype</BigTitle>
             <div className="userContainer-wrapper">
                 <div className="userContainer-listLeft">
                     <div className="table-container">
-                        <table>
-                            <thead>{renderTableHeader()}</thead>
-                            <tbody>{renderTableData()}</tbody>
-                        </table>
+                      <UserList users={users} setSelectedUser={setSelectedUser}/>
+                    </div>
+                    <div className='button-container'>
+                        {/* <CreatedUserDialoge isOpen={isOpen} users={users2} setUsers={setUsers}> </CreatedUserDialoge> */}
                     </div>
                 </div>
                 <div className="userContainer-detailsRight">

@@ -19,9 +19,6 @@ const UserDetails = ({ user }) => {
         fetchUsers();
     }, [user.oid]);
 
-    console.log('USER DATA for:', userData.oid, userData);
-    //console.log(userData.addresses, '!!!!!!!\n\n!!!!!!');
-
     return (
         <div className="user-details">
             <h2>{`${userData.firstName} ${user.lastName} `}</h2>

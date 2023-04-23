@@ -1,47 +1,50 @@
 import React from 'react';
-import './_userlist.scss';
 
-const UserList = ({ users, onUserSelect }) => {
-  const handleUserClick = (user) => {
-    onUserSelect(user);
+const UserList = ({users, setSelectedUser}) => {
+    const renderTableHeader = () => {
+        return (
+            <tr>
+                <th>User name</th>
+                <th>Email</th>
+                <th>Last login</th>
+                <th>Enabled</th>
+            </tr>
+        );
+    };
+    const renderTableData = () => {
+        if (!Array.isArray(users)) {
+            return null;
+        }
+        return users.map((user) => {
+            const { oid, firstName, lastName, email, lastLogon, enabled } =
+                user;
+            return (
+                <tr
+                    className="table-row"
+                    key={oid}
+                    onClick={() => handleRowClick(user)}
+                >
+                    <td>{`${firstName} ${lastName}`}</td>
+                    <td>{email}</td>
+                    <td>{lastLogon}</td>
+                    <td>{enabled ? 'Yes' : 'No'}</td>
+                </tr>
+            );
+        });
+    };
+
+    const handleRowClick = (user) => {
+      console.log('Selected user:', user);
+      setSelectedUser(user);
+
+      //alert('User selected', selectedUser);
   };
-
-  const handleDeleteUserClick = (user) => {
-    // delete user logic
-  };
-
-  const renderUserRow = (user) => {
-    const rowClasses = ['user-row'];
-
-    // if (user === selectedUser) {
-    //   rowClasses.push('user-row--selected');
-    // }
-
     return (
-      <div className={rowClasses.join(' ')} key={user.oid} onClick={() => handleUserClick(user)}>
-        <div>{user.firstName}</div>
-        <div>{user.lastName}</div>
-        <div>{user.email}</div>
-        <div>{user.lastLogon}</div>
-        <div>{user.enabled.toString()}</div>
-        <button onClick={() => handleDeleteUserClick(user)}>Delete</button>
-        <button>Info</button>
-      </div>
+        <table>
+            <thead>{renderTableHeader()}</thead>
+            <tbody>{renderTableData()}</tbody>
+        </table>
     );
-  };
-
-  return (
-    <div className="user-list">
-      <div className="user-row user-row--header">
-        <div>First Name</div>
-        <div>Last Name</div>
-        <div>Email</div>
-        <div>Last Logon</div>
-        <div>Enabled</div>
-      </div>
-      {users.map(renderUserRow)}
-    </div>
-  );
 };
 
-export default UserList;
+export default UserList ;

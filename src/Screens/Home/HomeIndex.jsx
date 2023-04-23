@@ -24,9 +24,9 @@ const HomeIndex = () => {
                 }
             >
                 <div className="home-index__content">
-                    <h1 className="home-index__title">React Prototype</h1>
+                    <h1 className="home-index__title">X Prototype</h1>
                     <h3 className="home-index__description">
-                        Welcome, this is a SPA / basic React web app using:
+                        Welcome
                     </h3>
                 </div>
                 <ul className="home-index__list">
