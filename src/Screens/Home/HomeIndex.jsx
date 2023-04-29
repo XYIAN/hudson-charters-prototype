@@ -24,20 +24,14 @@ const HomeIndex = () => {
                 }
             >
                 <div className="home-index__content">
-                    <h1 className="home-index__title">X Prototype</h1>
+                    <h1 className="home-index__title">Hudson Charters</h1>
                     <h3 className="home-index__description">
-                        Welcome
+                        Welcome, this is a prototype
                     </h3>
                 </div>
                 <ul className="home-index__list">
                     <li key="1">Reactjs 18</li>
                     <li key="2">Node.js 18</li>
-                    <li key="3">Yarn</li>
-                    <li key="4">Styled-Components</li>
-                    <li key="5">Redux</li>
-                    <li key="6">Ajax</li>
-                    <li key="7">SCSS</li>
-                    <li key="8">JS & JSX</li>
                 </ul>
 
                 <div className="home-index__images">
