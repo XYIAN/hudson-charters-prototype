@@ -29,8 +29,18 @@ keeps it buildable, secure and checked:
 
 - **Create React App -> Vite.** `react-scripts` 5.0.1 is unmaintained and was
   the source of nearly all `npm audit` findings. App code changes were limited
-  to moving `index.html`, renaming `src/index.js` to `src/index.jsx` and
-  dropping the CRA `reportWebVitals` boilerplate.
+  to:
+  - moving `index.html` to the project root (without `%PUBLIC_URL%`)
+  - renaming `src/index.js` to `src/index.jsx` and dropping the CRA
+    `reportWebVitals` boilerplate
+  - importing the router from `react-router` instead of `react-router-dom`
+  - moving the `@import './background.scss'` line to the top of
+    `src/themes/root/index.css`, so Vite keeps the background styles that
+    CRA used to hoist
+  - the `@testing-library/jest-dom` import path in `src/setupTests.js`
+  - lint fixes: removing an unused `React` import in `BookNowIndex.jsx`,
+    and two commented `eslint-disable-next-line` lines for the intentional
+    slide-in effect in `HomeIndex.jsx` and `ErrorPage.jsx`
 - **Framework upgrades:** React 18 -> 19, `react-router-dom` 6 -> `react-router`
   8 (v8 dropped the `-dom` package; same `BrowserRouter`/`Routes` API),
   styled-components 5 -> 6. Other packages got non-breaking updates only.
