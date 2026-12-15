@@ -82,4 +82,4 @@ npm run format:check  # Prettier check (not enforced, see above)
 directory `dist`, Node 26, and an SPA fallback (`/* -> /index.html`, status 200)
 so deep links such as `/Inquire` load the app. Connect the repository in
 Netlify to deploy. CI (`.github/workflows/ci.yml`) runs `npm ci`, lint, tests
-and build on every push and pull request.
+and build on pushes to `main` and on every pull request.
