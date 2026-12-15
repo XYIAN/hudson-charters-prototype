@@ -1,7 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './themes/root/index.css';
-import { Routes, Route, BrowserRouter, Navigate } from 'react-router-dom';
+import { Routes, Route, BrowserRouter, Navigate } from 'react-router';
 
 //Pages & Screens:
 import HomeIndex from './Screens/Home/HomeIndex';
