@@ -4,6 +4,23 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Only the big framework/tooling packages (react, react-dom,
+    # react-router, styled-components, vite, @vitejs/plugin-react, eslint
+    # and its plugins, vitest) may take major (breaking) updates. Smaller
+    # libraries get minor and patch updates only.
+    ignore:
+      - dependency-name: axios
+        update-types: ["version-update:semver-major"]
+      - dependency-name: sass
+        update-types: ["version-update:semver-major"]
+      - dependency-name: prettier
+        update-types: ["version-update:semver-major"]
+      - dependency-name: globals
+        update-types: ["version-update:semver-major"]
+      - dependency-name: jsdom
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@testing-library/*"
+        update-types: ["version-update:semver-major"]
     groups:
       npm-minor-and-patch:
         update-types:
