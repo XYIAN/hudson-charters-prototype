@@ -26,12 +26,12 @@ const HomeIndex = () => {
                 <div className="home-index__content">
                     <h1 className="home-index__title">Hudson Charters</h1>
                     <h3 className="home-index__description">
-                        Welcome, this is a prototype
+                        Welcome, this is a SPA serverless prototype
                     </h3>
                 </div>
                 <ul className="home-index__list">
-                    <li key="1">Reactjs 18</li>
-                    <li key="2">Node.js 18</li>
+                    <li key="1">Serverless = no database & less costs</li>
+                    <li key="2">dynamic content - looks good on all devices</li>
                 </ul>
 
                 <div className="home-index__images">
@@ -47,7 +47,7 @@ const HomeIndex = () => {
                                 href="https://www.kyledilbeck.com"
                                 alt="kyles website"
                             >
-                                KyleDilbeck.com
+                                Example Link
                             </a>
                         </h4>
                     </span>
@@ -70,7 +70,7 @@ const HomeIndex = () => {
 
             <div className="home-center-section">
                 <h2>
-                    <a href="/DealerPortal" alt="booking link, book now">
+                    <a href="/Inquire" alt="booking link, book now">
                         Let's Get Started!
                     </a>
                 </h2>

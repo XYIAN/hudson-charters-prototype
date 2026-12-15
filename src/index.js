@@ -4,26 +4,26 @@ import './themes/root/index.css';
 import { Routes, Route, BrowserRouter, Navigate } from 'react-router-dom';
 import reportWebVitals from './reportWebVitals';
 
-//Pages & Screens: 
+//Pages & Screens:
 import HomeIndex from './Screens/Home/HomeIndex';
-import UserListContainer from './Screens/UserPortal/UserListContainer';
 import ErrorPage from './Screens/404/ErrorPage';
+import BookNowIndex from './Screens/BookNow/BookNowIndex';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
-  <React.StrictMode>
-    <BrowserRouter>
+    <React.StrictMode>
+        <BrowserRouter>
             {/* <HeaderIndex /> */}
             <Routes>
                 {/* Main Pages / Screens */}
                 <Route path="/" element={<HomeIndex />} />
                 <Route path="/404" element={<ErrorPage />} />
                 <Route path="*" element={<Navigate to="/404" />} />
-                <Route path='/DealerPortal' element={<UserListContainer />} />
+                <Route path="/Inquire" element={<BookNowIndex />} />
             </Routes>
             {/* <Footer /> */}
         </BrowserRouter>
-  </React.StrictMode>
+    </React.StrictMode>
 );
 
 // If you want to start measuring performance in your app, pass a function

@@ -1,12 +1,12 @@
-import styled from "styled-components";
+import styled from 'styled-components';
 
 export const MainWrapper = styled.div`
-    margin-top: 10%;
+    margin-top: 2%;
     display: flex;
     flex-direction: column;
-    justify-content: left;
+    justify-content: center;
     align-items: center;
-    padding: 3rem 2.5rem;
+    padding: 0rem 0.5rem;
     min-height: 500px;
     margin-bottom: 3rem;
 
@@ -23,3 +23,11 @@ export const MainWrapper = styled.div`
         padding: 0rem 10rem;
     }
 `;
+export const TopBanner = styled.div`
+display:flex; 
+flexdirection: column;
+justify-content: center;
+align-items: center;
+@media (min-width: 950px) {
+    flex-direction: row; 
+}`
