@@ -1,3 +1,4 @@
+@import './background.scss';
 
 body {
   margin: 0;
@@ -19,7 +20,6 @@ html {
     margin: 0;
     padding: 0;
 }
-@import './background.scss';
 @keyframes gradientAnimation {
   0% {
     background-position: top 0, bottom 100%;

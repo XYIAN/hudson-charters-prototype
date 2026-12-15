@@ -24,3 +24,5 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - name: Check the built CSS still includes the background styles
+        run: grep -q 'pexels-photo-414171' dist/assets/*.css
