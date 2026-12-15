@@ -39,8 +39,8 @@ keeps it buildable, secure and checked:
   peer warnings, `typescript` (no TS files) and the CRA Jest/Testing Library
   setup.
 - **yarn -> npm** (`package-lock.json`), matching Kyle's other repos.
-- **Node:** `.nvmrc` pins Node 26; `engines` requires Node >= 22.22.0 (the
-  minimum for React Router 8).
+- **Node:** `.nvmrc` pins Node 26; `engines` allows Node 22.22.2+, 24.15+ or
+  26+ (the ranges supported by React Router 8 and jsdom).
 - **Quality checks:** ESLint 10 flat config, one Vitest smoke test for the
   routes, GitHub Actions CI, Dependabot, Netlify config.
 
@@ -64,7 +64,7 @@ installed but not currently imported.
 
 ## Scripts
 
-Requires Node 22.22+ (Node 26 recommended: `nvm use`).
+Requires Node 22.22.2+, 24.15+ or 26+ (Node 26 recommended: `nvm use`).
 
 ```sh
 npm install
