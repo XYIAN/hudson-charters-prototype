@@ -41,6 +41,9 @@ keeps it buildable, secure and checked:
   - lint fixes: removing an unused `React` import in `BookNowIndex.jsx`,
     and two commented `eslint-disable-next-line` lines for the intentional
     slide-in effect in `HomeIndex.jsx` and `ErrorPage.jsx`
+- **Image metadata.** Embedded camera and location EXIF data was stripped
+  from `src/assets/images/setup.png` across the whole history before the repo
+  was published; the pixels are unchanged.
 - **Framework upgrades:** React 18 -> 19, `react-router-dom` 6 -> `react-router`
   8 (v8 dropped the `-dom` package; same `BrowserRouter`/`Routes` API),
   styled-components 5 -> 6. Other packages got non-breaking updates only.
