@@ -9,6 +9,8 @@ const HomeIndex = () => {
     const [isActive, setIsActive] = React.useState(false);
 
     React.useEffect(() => {
+        // Intentional: flip to "active" after the first paint so the CSS slide-in transition runs.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setIsActive(true);
     }, []);
     return (

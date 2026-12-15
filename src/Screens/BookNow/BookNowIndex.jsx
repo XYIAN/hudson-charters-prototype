@@ -1,5 +1,3 @@
-import React from 'react'
-
 const BookNowIndex = () => {
   return (
     <div className='booking'>
